@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="main">
+        <h1>
+            <i class="fa-solid fa-user-xmark"></i>
+            Delete
+        </h1>
+        <form action="/delete/{{ id }}" method="POST" class="form">
+            <h3>
+                Are you sure you want to delete the following item?
+            </h3>
+            <p>
+                <strong>Name : </strong>{{ name }} <br>
+                <strong>Address : </strong>{{ address }} <br>
+                <strong>Contact : </strong>{{ contact }}
+            </p>
+            
+            <center>
+            <button type="submit" id="del">Delete <i class="fa-solid fa-trash"></i></button>
+            <a href="{{ url_for('home') }}">
+                <button type="button" id="cancel">Cancel <i class="fa-solid fa-xmark"></i></button>
+            </a>
+            </center>
+        </form>
+    </div>
+</body>
+</html>

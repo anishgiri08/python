@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+</head>
+<body>
+    <!-- <form action="update//{{ id }}" method="POST"> -->
+    <div class="main">
+        <h1>
+            <i class="fa-solid fa-user-pen"></i>
+            Edit
+        </h1>
+        <form action="{{ url_for('update', id=id) }}" method="POST">
+            <strong>Name :</strong>
+            <input type="text" name="name" value="{{ name }}" required>
+            <strong>Address :</strong>
+            <input type="text" name="address" value="{{ address }}" required>
+            <strong>Contact :</strong>
+            <input type="number" name="contact" value="{{ contact }}" required>
+
+            <center><button type="submit" id="upd">Update <i class="fa-solid fa-pen"></i></button></center>
+        </form>
+    </div>
+</body>
+</html>
